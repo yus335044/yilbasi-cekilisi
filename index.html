@@ -2,35 +2,429 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Futbolik — Günlük Futbol Quizleri ve Genel Kültür</title>
-<meta name="claude:search" content="Türkçe futbol quiz sitesi: oyuncuyu tahmin et, futbol XOX (tic-tac-toe), tenable, bağlantılar, futbol wordle, bingo, kariyer yolu, yüksek mi alçak mı ve 38-0-0 tarzı rüya 11 kurma oyunları. Her oyunda 10 günlük bulmaca arşivi ve futbolcu adlarında otomatik tamamlama var. Ayrıca 10 testlik Türkçe genel kültür bölümü içerir. Koyu zemin, neon yeşil vurgulu kart tasarımı.">
-
-<meta name="description" content="Her gün yeni futbol quizleri: Oyuncuyu Tahmin Et, Futbol XOX, Tenable, Bağlantılar, Wordle, Bingo, Kariyer Yolu, Yüksek mi Alçak mı, 38-0-0 ve Türkçe genel kültür testleri.">
-<link rel="stylesheet" href="css/style.css?v=8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılbaşı Hediye Çarkı</title>
+<meta name="claude:search" content="Yılbaşı hediye çekilişi için dönen çark. Düzenleyen kişi isimleri girip tek bir link oluşturur; herkes linkten ismini seçip çarkı çevirir ve kime hediye alacağını gizlice görür. Gizli Noel Baba, secret santa, yılbaşı çekilişi. Gece yeşili, kırmızı ve altın renkli, kar yağan bir sayfa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/*
+VOICE: sıcak, eğlenceli ama derli toplu; bir aile/arkadaş grubunun yılbaşı gecesi.
+IDEA: kar yağan bir gecede, altın çivili büyük bir talih çarkı.
+PICTURE: ekranın yarısını kaplayan çark, tepesinde yıldız işaretçi.
+COLOUR and TYPE: çam gecesi yeşili zemin, kırmızı ve altın vurgu, kar beyazı yazı; başlık Mountains of Christmas, metin Nunito.
+LAYOUT: tek sütun, telefona göre; adımlar ayrı ekranlar.
+*/
+:root{
+  color-scheme:dark;
+  --night:#0c241d; --night2:#123629; --pine:#2e7a57; --berry:#c8323c; --berry-d:#9e2230;
+  --gold:#e3b04b; --snow:#f6f2ea; --mist:#b9cdc3; --line:rgba(246,242,234,.14);
+  --display:"Mountains of Christmas","Georgia",serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1b4a38 0%,var(--night) 60%) fixed,var(--night);color:var(--snow);font:16px/1.55 var(--body);overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 28px) calc(env(safe-area-inset-bottom,0px) + 40px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+header{text-align:center;display:grid;gap:4px}
+h1{font:700 clamp(40px,11vw,58px)/1 var(--display);margin:0;color:var(--snow);text-wrap:balance;text-shadow:0 3px 0 var(--berry-d)}
+.sub{margin:0;color:var(--mist);font-size:16px}
+h2{font:800 20px/1.25 var(--body);margin:0;text-wrap:balance}
+.panel{background:rgba(18,54,41,.82);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;backdrop-filter:blur(6px)}
+.muted{color:var(--mist);font-size:15px;margin:0}
+.btn{appearance:none;border:0;border-radius:999px;min-height:52px;padding:0 26px;font:800 17px var(--body);cursor:pointer;background:var(--berry);color:#fff;box-shadow:0 4px 0 var(--berry-d);transition:transform .12s,box-shadow .12s,opacity .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#2a1d05;box-shadow:0 4px 0 #a97a22}
+.btn.ghost{background:transparent;color:var(--snow);box-shadow:none;border:1.5px solid var(--line);min-height:44px;font-size:15px}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 180px}
+/* setup */
+.names{display:grid;gap:8px;counter-reset:n}
+.nrow{display:flex;gap:8px;align-items:center}
+.nrow span{width:26px;text-align:right;color:var(--mist);font-variant-numeric:tabular-nums;flex:none}
+input[type=text]{flex:1;font:600 16px var(--body);color:var(--snow);background:rgba(0,0,0,.22);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px}
+input[type=text]::placeholder{color:rgba(185,205,195,.55)}
+input.bad{border-color:var(--berry)}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--mist);font-size:20px;cursor:pointer}
+.err{color:#ff9aa2;font-weight:700;margin:0;font-size:15px}
+.linkbox{font:600 14px/1.4 var(--body);word-break:break-all;background:rgba(0,0,0,.25);border-radius:12px;padding:12px 14px;user-select:all;color:var(--mist)}
+.wa{color:var(--gold);font-weight:800}
+/* pick */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;border:1.5px solid var(--line);background:rgba(0,0,0,.2);color:var(--snow);border-radius:999px;min-height:46px;padding:0 18px;font:700 16px var(--body);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.chip.done{border-style:dashed;color:var(--mist)}
+.chip.done::after{content:" · gördün";font-weight:600;font-size:13px}
+/* wheel */
+.stage{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:54px;height:60px;z-index:2;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.who{text-align:center;margin:0;font-size:17px}
+.who b{color:var(--gold)}
+/* reveal */
+.reveal{text-align:center;justify-items:center;background:linear-gradient(180deg,rgba(200,50,60,.92),rgba(158,34,48,.92));border-color:rgba(255,255,255,.2)}
+.reveal .lab{margin:0;font-weight:700;color:#ffe3e6}
+.target{font:700 clamp(44px,13vw,68px)/1.05 var(--display);margin:0;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);overflow-wrap:anywhere}
+.target.blur{filter:blur(14px);user-select:none}
+.gift{width:84px;height:84px}
+.note{font-size:14px;color:#ffe3e6;margin:0;max-width:34ch}
+.rules{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start;color:var(--mist);font-size:15px}
+.rules svg{flex:none;margin-top:3px}
+footer{text-align:center;color:var(--mist);font-size:13px}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.btn{transition:none}}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="logo" href="#/"><span class="logo-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Futbolik<small>QUIZ ARENA</small></span></a>
-    <button class="burger" id="burger" aria-label="Menü">☰</button>
-    <nav class="nav" id="nav">
-      <a href="#/" data-n="home">Ana Sayfa</a>
-      <a href="#/quizler" data-n="quizler">Futbol Quizleri</a>
-      <a href="#/38-0-0" data-n="draft">Rüya 11</a>
-      <a href="#/simulator" data-n="simulator">Simülatör</a>
-      <a href="#/genel-kultur" data-n="genel-kultur">Genel Kültür</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap" id="app"></main>
-<footer>Futbolik Quiz Arena · Her oyunda 10 günlük arşiv · İlerlemen tarayıcında saklanır.</footer>
-<script src="js/data-core.js?v=8"></script>
-<script src="js/data-games.js?v=8"></script>
-<script src="js/data-teams.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/games.js?v=8"></script>
-<script src="js/games2.js?v=8"></script>
-<script>route();</script>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1>Yılbaşı Çarkı</h1>
+    <p class="sub" id="sub">Kim kime hediye alacak, çark söylesin.</p>
+  </header>
+
+  <!-- Düzenleyen: isimleri girer -->
+  <section class="panel" id="vSetup" hidden>
+    <div style="display:grid;gap:6px">
+      <h2>Çekilişe katılanları yaz</h2>
+      <p class="muted">Herkesin ismini bir kez yaz. Sonra tek bir link çıkacak, onu WhatsApp grubuna atacaksın.</p>
+    </div>
+    <div class="names" id="names"></div>
+    <div class="row">
+      <button class="btn ghost" id="addName" type="button">+ Kişi ekle</button>
+    </div>
+    <p class="err" id="setupErr" hidden></p>
+    <button class="btn gold" id="make" type="button">Çekilişi hazırla</button>
+    <ul class="rules">
+      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.7 14.3l1.1-4.9L1 6.1l5-.5z" fill="#e3b04b"/></svg>Herkes tam olarak bir kişiye alır, herkes tam olarak bir hediye alır.</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.7 14.3l1.1-4.9L1 6.1l5-.5z" fill="#e3b04b"/></svg>Kimse kendini çekemez, iki kişi karşılıklı birbirine de çıkmaz.</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 4.6 5 .5-3.8 3.3 1.1 4.9L8 11.8 3.7 14.3l1.1-4.9L1 6.1l5-.5z" fill="#e3b04b"/></svg>Eşleşmeleri sen de göremezsin; sen de kendi isminle çevirirsin.</li>
+    </ul>
+  </section>
+
+  <!-- Düzenleyen: paylaşım -->
+  <section class="panel" id="vShare" hidden>
+    <div style="display:grid;gap:6px">
+      <h2>Çekiliş hazır</h2>
+      <p class="muted" id="shareInfo"></p>
+    </div>
+    <div class="linkbox" id="linkBox"></div>
+    <div class="row">
+      <button class="btn gold" id="copyMsg" type="button">WhatsApp mesajını kopyala</button>
+      <button class="btn ghost" id="copyLink" type="button">Sadece linki kopyala</button>
+    </div>
+    <p class="muted"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp'ta aç</a> ya da kopyalayıp gruba yapıştır.</p>
+    <p class="muted">Bu linki bir kez at. Yeniden hazırlarsan eşleşmeler değişir ve eski link geçersiz kalmaz, karışıklık olur.</p>
+    <button class="btn" id="goWheel" type="button">Ben de çevireyim</button>
+  </section>
+
+  <!-- Katılımcı: isim seç -->
+  <section class="panel" id="vPick" hidden>
+    <div style="display:grid;gap:6px">
+      <h2>Sen kimsin?</h2>
+      <p class="muted" id="pickInfo">İsmine dokun. Çarkta sen olmayacaksın.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="İsimler"></div>
+    <div id="confirmBox" hidden style="display:grid;gap:12px">
+      <p class="who" id="confirmTxt"></p>
+      <button class="btn" id="confirm" type="button">Evet, benim. Çarka geç</button>
+    </div>
+  </section>
+
+  <!-- Katılımcı: çark -->
+  <section id="vWheel" hidden style="display:grid;gap:18px">
+    <p class="who" id="wheelWho"></p>
+    <div class="stage">
+      <svg class="pointer" viewBox="0 0 54 60" aria-hidden="true"><path d="M27 58 L13 26 A16 16 0 1 1 41 26 Z" fill="#e3b04b" stroke="#7a5512" stroke-width="2"/><path d="M27 8l3.2 6.6 7.2.9-5.3 5 1.4 7.1L27 24.1l-6.5 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#fff6dc"/></svg>
+      <canvas id="wheel" aria-label="Hediye çarkı" role="img"></canvas>
+    </div>
+    <button class="btn gold" id="spin" type="button">Çarkı çevir</button>
+  </section>
+
+  <!-- Katılımcı: sonuç -->
+  <section class="panel reveal" id="vResult" hidden aria-live="polite">
+    <svg class="gift" viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="34" width="60" height="42" rx="5" fill="#2e7a57"/><rect x="8" y="24" width="68" height="14" rx="4" fill="#3d9a6e"/><rect x="37" y="24" width="10" height="52" fill="#e3b04b"/><path d="M42 24c-8-14-24-12-20-2 3 6 14 4 20 2zm0 0c8-14 24-12 20-2-3 6-14 4-20 2z" fill="#e3b04b"/></svg>
+    <p class="lab" id="resLab">Hediye alacağın kişi</p>
+    <p class="target" id="resName"></p>
+    <p class="note">Kimseye söyleme, ekran görüntüsünü gruba atma. Bu telefondan istediğin zaman tekrar bakabilirsin.</p>
+    <div class="row" style="width:100%">
+      <button class="btn ghost" id="hide" type="button">Gizle</button>
+      <button class="btn ghost" id="back" type="button">Başa dön</button>
+    </div>
+  </section>
+
+  <section class="panel" id="vBad" hidden>
+    <h2>Bu link açılamadı</h2>
+    <p class="muted">Link eksik kopyalanmış olabilir. Çekilişi hazırlayan kişiden linki tekrar iste, tamamını kopyala.</p>
+  </section>
+
+  <footer id="foot">Mutlu yıllar</footer>
+</main>
+
+<script>
+{
+const ARTIFACT_URL = "https://claude.ai/artifact/5UMKvVoEFm9CukJd8yC8LL";
+const onClaude = !/^https?:$/.test(location.protocol) || /claude|anthropic/.test(location.hostname);
+const BASE = onClaude ? ARTIFACT_URL : location.origin + location.pathname;
+const $ = id => document.getElementById(id);
+const views = ["vSetup","vShare","vPick","vWheel","vResult","vBad"];
+const show = (...ids) => { for (const v of views) $(v).hidden = !ids.includes(v); window.scrollTo({top:0}); };
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const norm = s => s.trim().replace(/\s+/g," ");
+const key = s => norm(s).toLocaleLowerCase("tr");
+
+/* ---------- kod: isimler + eşleşmeler, karıştırılmış hex ---------- */
+function stream(seed){ let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x & 255; }; }
+function rnd(n){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function encode(names, t){
+  const nb = new TextEncoder().encode(names.join("\n"));
+  const body = new Uint8Array(1 + names.length + nb.length + 1);
+  body[0] = names.length; t.forEach((v,i) => body[1+i] = v); body.set(nb, 1 + names.length);
+  let s = 0; for (let i = 0; i < body.length - 1; i++) s = (s + body[i] * (i + 1)) & 255;
+  body[body.length - 1] = s;
+  const seedB = new Uint8Array(4); crypto.getRandomValues(seedB);
+  const g = stream(new DataView(seedB.buffer).getUint32(0));
+  const out = [...seedB, ...body.map(b => b ^ g())];
+  return "c" + out.map(b => b.toString(16).padStart(2,"0")).join("");
+}
+function decode(code){
+  if (!/^c([0-9a-f]{2})+$/.test(code)) return null;
+  const bytes = new Uint8Array(code.slice(1).match(/../g).map(h => parseInt(h,16)));
+  if (bytes.length < 10) return null;
+  const g = stream(new DataView(bytes.buffer).getUint32(0));
+  const body = bytes.slice(4).map(b => b ^ g());
+  let s = 0; for (let i = 0; i < body.length - 1; i++) s = (s + body[i] * (i + 1)) & 255;
+  if (s !== body[body.length - 1]) return null;
+  const n = body[0]; if (n < 3 || n > 60) return null;
+  const t = [...body.slice(1, 1 + n)];
+  let names;
+  try { names = new TextDecoder("utf-8",{fatal:true}).decode(body.slice(1 + n, body.length - 1)).split("\n"); } catch { return null; }
+  if (names.length !== n) return null;
+  const seen = new Set(t);
+  if (seen.size !== n || t.some((v,i) => v >= n || v === i)) return null;
+  return { names, t, id: code.slice(1, 13) };
+}
+/* Tek halka: herkes sıradakine alır, kimse kendine ya da karşılıklı çıkmaz */
+function ring(n){
+  const o = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = rnd(i + 1); [o[i], o[j]] = [o[j], o[i]]; }
+  const t = Array(n); o.forEach((g,k) => t[g] = o[(k + 1) % n]); return t;
+}
+
+/* ---------- kurulum ---------- */
+const namesEl = $("names");
+function addRow(val = ""){
+  const i = namesEl.children.length + 1;
+  const r = document.createElement("div"); r.className = "nrow";
+  r.innerHTML = `<span>${i}</span><input type="text" id="n${i}" maxlength="24" autocomplete="off" placeholder="${i}. kişinin ismi"><button class="x" type="button" aria-label="Sil">×</button>`;
+  r.querySelector("input").value = val;
+  r.querySelector(".x").onclick = () => { if (namesEl.children.length > 3) { r.remove(); renum(); } };
+  namesEl.append(r);
+}
+function renum(){ [...namesEl.children].forEach((r,i) => { r.firstChild.textContent = i + 1; const inp = r.querySelector("input"); inp.id = "n" + (i+1); inp.placeholder = `${i+1}. kişinin ismi`; }); }
+$("addName").onclick = () => { addRow(); namesEl.lastChild.querySelector("input").focus(); };
+
+$("make").onclick = () => {
+  const inputs = [...namesEl.querySelectorAll("input")];
+  inputs.forEach(i => i.classList.remove("bad"));
+  const err = msg => { $("setupErr").textContent = msg; $("setupErr").hidden = false; };
+  const filled = inputs.filter(i => norm(i.value));
+  if (filled.length < 3) return err("En az 3 kişi gerekli.");
+  const seen = new Map(); let dup = null;
+  for (const i of filled) { const k = key(i.value); if (seen.has(k)) { dup = i; i.classList.add("bad"); seen.get(k).classList.add("bad"); } else seen.set(k, i); }
+  if (dup) return err("Aynı isim iki kez yazılmış. Karışmasın diye soyadının ilk harfini ekle (ör. Ayşe K.).");
+  if (filled.some(i => norm(i.value).includes("\n"))) return err("İsimde satır sonu olamaz.");
+  $("setupErr").hidden = true;
+  const names = filled.map(i => norm(i.value));
+  const code = encode(names, ring(names.length));
+  store.set("lastSetup", { code, n: names.length });
+  history.replaceState(null, "", "#" + code);
+  openShare(code, names.length);
+};
+
+function linkFor(code){ return (BASE || "") + "#" + code; }
+function openShare(code, n){
+  const link = linkFor(code);
+  $("shareInfo").textContent = `${n} kişilik çekiliş hazırlandı. Bu linki gruba at; herkes kendi ismini seçip çarkı çevirsin.`;
+  $("linkBox").textContent = BASE ? link : "Linki almak için sayfanın Paylaş menüsünden bağlantıyı kopyala.";
+  const msg = `Yılbaşı hediye çekilişi başladı! 🎄\nLinke gir, kendi ismini seç ve çarkı çevir. Çıkan ismi kimseye söyleme 🤫\n${link}`;
+  $("waLink").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("copyMsg").onclick = e => copy(msg, e.currentTarget, "Mesaj kopyalandı");
+  $("copyLink").onclick = e => copy(link, e.currentTarget, "Link kopyalandı");
+  $("goWheel").onclick = () => start(code);
+  show("vShare");
+}
+async function copy(text, btn, done){
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = done; }
+  catch { const r = document.createRange(); r.selectNodeContents($("linkBox")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Linki seçtim, kopyala"; }
+  setTimeout(() => btn.textContent = old, 2200);
+}
+
+/* ---------- katılımcı ---------- */
+let D = null, me = -1;
+const doneKey = () => "done:" + D.id;
+function start(code){
+  D = decode(code);
+  if (!D) { show("vBad"); return; }
+  $("sub").textContent = `${D.names.length} kişilik çekiliş. Herkes bir kişiye alır.`;
+  pick();
+}
+function pick(){
+  me = -1;
+  const done = store.get(doneKey()) || [];
+  const chips = $("chips"); chips.textContent = "";
+  D.names.forEach((nm,i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (done.includes(i) ? " done" : ""); b.textContent = nm; b.id = "c" + i;
+    b.onclick = () => {
+      if (done.includes(i)) { me = i; reveal(false); return; }
+      me = i; [...chips.children].forEach(c => c.classList.toggle("on", c === b));
+      $("confirmTxt").innerHTML = ""; const bb = document.createElement("b"); bb.textContent = nm;
+      $("confirmTxt").append(bb, " olarak çevireceksin.");
+      $("confirmBox").hidden = false; $("confirm").focus({preventScroll:true});
+    };
+    chips.append(b);
+  });
+  $("confirmBox").hidden = true;
+  $("pickInfo").textContent = done.length ? "Bu telefondan çevrilmiş isimlere dokunursan sonucu tekrar görürsün." : "İsmine dokun. Çarkta sen olmayacaksın.";
+  show("vPick");
+}
+$("confirm").onclick = () => { if (me >= 0) openWheel(); };
+
+/* ---------- çark ---------- */
+const cv = $("wheel"), ctx = cv.getContext("2d");
+const COLS = ["#c8323c","#2e7a57","#f4efe4","#e3b04b"];
+let slices = [], rot = 0, spinning = false;
+function openWheel(){
+  slices = D.names.map((nm,i) => ({ nm, i })).filter(s => s.i !== me);
+  // her çarkta sıra farklı görünsün
+  for (let i = slices.length - 1; i > 0; i--) { const j = rnd(i + 1); [slices[i], slices[j]] = [slices[j], slices[i]]; }
+  rot = Math.random() * Math.PI * 2;
+  $("wheelWho").innerHTML = ""; const b = document.createElement("b"); b.textContent = D.names[me];
+  $("wheelWho").append("Çeviren: ", b);
+  $("spin").disabled = false; $("spin").textContent = "Çarkı çevir";
+  show("vWheel"); sizeWheel();
+}
+function sizeWheel(){
+  const r = cv.getBoundingClientRect(); if (!r.width) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); draw();
+}
+new ResizeObserver(sizeWheel).observe(cv);
+function draw(){
+  const W = cv.clientWidth, c = W / 2, R = c - 8, n = slices.length, a = Math.PI * 2 / n;
+  ctx.clearRect(0,0,W,W);
+  // dış halka
+  ctx.beginPath(); ctx.arc(c,c,R+6,0,Math.PI*2); ctx.fillStyle = "#7a5512"; ctx.fill();
+  ctx.beginPath(); ctx.arc(c,c,R+2,0,Math.PI*2); ctx.fillStyle = "#e3b04b"; ctx.fill();
+  slices.forEach((s,k) => {
+    let col = COLS[k % 4]; if (k === n - 1 && col === COLS[0]) col = COLS[2];
+    const a0 = -Math.PI/2 + rot + k*a;
+    ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,R-4,a0,a0+a); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.save(); ctx.translate(c,c); ctx.rotate(a0 + a/2); ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const dark = col === COLS[2] || col === COLS[3];
+    ctx.fillStyle = dark ? "#1e2a22" : "#fff";
+    let fs = Math.max(12, Math.min(22, W/22)); ctx.font = `800 ${fs}px Nunito, system-ui, sans-serif`;
+    let txt = s.nm; const max = R * 0.68;
+    while (ctx.measureText(txt).width > max && fs > 12) { fs--; ctx.font = `800 ${fs}px Nunito, system-ui, sans-serif`; }
+    while (ctx.measureText(txt).width > max && txt.length > 2) txt = txt.slice(0,-2) + "…";
+    ctx.fillText(txt, R - 18, 0); ctx.restore();
+  });
+  // çiviler
+  for (let k = 0; k < n; k++) { const ang = -Math.PI/2 + rot + k*a; ctx.beginPath(); ctx.arc(c + Math.cos(ang)*(R-1), c + Math.sin(ang)*(R-1), 4, 0, Math.PI*2); ctx.fillStyle = "#fff6dc"; ctx.fill(); }
+  // göbek
+  ctx.beginPath(); ctx.arc(c,c,R*0.14,0,Math.PI*2); ctx.fillStyle = "#0c241d"; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = "#e3b04b"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(c,c,R*0.05,0,Math.PI*2); ctx.fillStyle = "#c8323c"; ctx.fill();
+}
+let actx = null;
+function tick(){
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = "triangle"; o.frequency.value = 1400 + Math.random()*300;
+  g.gain.setValueAtTime(.06, actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + .05);
+  o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + .06);
+}
+$("spin").onclick = () => {
+  if (spinning) return; spinning = true;
+  $("spin").disabled = true; $("spin").textContent = "Dönüyor…";
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch { actx = null; }
+  const n = slices.length, a = Math.PI*2/n;
+  const k = slices.findIndex(s => s.i === D.t[me]);
+  const jitter = (Math.random() - .5) * a * .7;
+  let target = -(k + .5) * a + jitter;
+  const base = rot % (Math.PI*2);
+  let delta = ((target - base) % (Math.PI*2) + Math.PI*2) % (Math.PI*2);
+  delta += Math.PI * 2 * 7;
+  const from = rot, dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 6200, t0 = performance.now();
+  let lastSlice = Math.floor(from / a);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 4;
+    rot = from + delta * e; draw();
+    const sl = Math.floor(rot / a); if (sl !== lastSlice) { lastSlice = sl; tick(); }
+    if (p < 1) requestAnimationFrame(step);
+    else { spinning = false; const done = store.get(doneKey()) || []; if (!done.includes(me)) { done.push(me); store.set(doneKey(), done); } setTimeout(() => reveal(true), 450); }
+  };
+  requestAnimationFrame(step);
+};
+
+/* ---------- sonuç ---------- */
+function reveal(fresh){
+  $("resLab").textContent = D.names[me] + ", hediye alacağın kişi";
+  $("resName").textContent = D.names[D.t[me]];
+  $("resName").classList.remove("blur"); $("hide").textContent = "Gizle";
+  show("vResult");
+  if (fresh) confetti();
+}
+$("hide").onclick = () => { const b = $("resName").classList.toggle("blur"); $("hide").textContent = b ? "Göster" : "Gizle"; };
+$("back").onclick = () => pick();
+
+/* ---------- kar ve konfeti ---------- */
+const sc = $("snow"), sx = sc.getContext("2d");
+let flakes = [], bursts = [];
+function sizeSnow(){ sc.width = innerWidth; sc.height = innerHeight; flakes = Array.from({length: Math.round(innerWidth/9)}, () => ({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, r: Math.random()*2.4+.6, s: Math.random()*.6+.3, w: Math.random()*Math.PI*2 })); }
+addEventListener("resize", sizeSnow); sizeSnow();
+function confetti(){
+  const cols = ["#e3b04b","#c8323c","#f6f2ea","#3d9a6e"];
+  for (let i = 0; i < 140; i++) bursts.push({ x: innerWidth/2, y: innerHeight*.35, vx: (Math.random()-.5)*12, vy: Math.random()*-12-3, r: Math.random()*5+3, c: cols[i%4], a: Math.random()*6, life: 1 });
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){
+  sx.clearRect(0,0,sc.width,sc.height);
+  sx.fillStyle = "rgba(246,242,234,.8)";
+  for (const f of flakes) { f.y += f.s; f.w += .01; f.x += Math.sin(f.w)*.4; if (f.y > sc.height + 4) { f.y = -4; f.x = Math.random()*sc.width; } sx.beginPath(); sx.arc(f.x,f.y,f.r,0,Math.PI*2); sx.fill(); }
+  bursts = bursts.filter(p => p.life > 0);
+  for (const p of bursts) { p.vy += .32; p.x += p.vx; p.y += p.vy; p.a += .2; p.life -= .009; sx.save(); sx.globalAlpha = Math.max(0,p.life); sx.translate(p.x,p.y); sx.rotate(p.a); sx.fillStyle = p.c; sx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); sx.restore(); }
+  requestAnimationFrame(loop);
+}
+if (!reduce) loop(); else sc.hidden = true;
+
+/* ---------- başlangıç ---------- */
+function route(){
+  const h = location.hash.slice(1);
+  if (h) { start(h); return; }
+  namesEl.textContent = ""; for (let i = 0; i < 11; i++) addRow();
+  $("sub").textContent = "Kim kime hediye alacak, çark söylesin.";
+  const last = store.get("lastSetup");
+  if (last && last.code && decode(last.code) && !$("lastBtn")) {
+    const b = document.createElement("button"); b.id = "lastBtn"; b.type = "button"; b.className = "btn ghost"; b.textContent = "Son hazırladığım çekilişin linkini göster";
+    b.onclick = () => openShare(last.code, last.n);
+    $("vSetup").append(b);
+  }
+  show("vSetup");
+}
+addEventListener("hashchange", route);
+route();
+}
+</script>
 </body>
 </html>
